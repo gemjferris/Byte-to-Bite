@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html>
+    <head> 
+        <meta charset ="UTF-8">
+        <meta name ='viewport' content ="width=device-width ,initial-scale=1.0">
+        
+        <title> Recipe Details - Byte to Bite </title>
+        <link rel ="stylesheet" href ="../css/recipe-details.css">
+
+    </head>
+
+    <body>
+        <!-- top of page -->
+         <header>
+            <a href ="/pages/my-recipes.html" class ="back-button"> ← </a>
+
+            <div class ="logo">
+                <h1> Byte to Bite</h1>
+            </div>
+            <button type="button" id="favorite-button" class="saved-link" aria-label="Save recipe" aria-pressed="false">♡</button>
+            <a href = "/account" class ="profile-link">●</a>
+         </header>
+
+         <!-- recipe info  -->
+          <main>
+            <section class ="recipe-top">
+                <img id ="recipe-image" src="" alt="Recipe photo">
+                <button type="button" id="edit-recipe-button">Edit Recipe</button>
+               <button type="button" id="delete-recipe-button">Delete Recipe</button>
+                    <h2 id ="recipe-name">Loading recipe...</h2>
+
+                    <div class ="recipe-categories">
+                        <span id ="meal-type"></span>
+                        <span id ="cuisine"></span>
+                    </div>
+
+                    <p id ="description"></p>
+
+                    <div class ="recipe-stats">
+                        <p>◷ <span id ="cooking-time"></span> Minutes</p>
+                        <p>♧ <span id="difficulty"></span></p>
+                        <p>♙ <span id="servings"></span> Servings</p>
+                    </div>
+
+            </section>
+            <!-- ingredients  -->
+             <section class ="ingredients-section">
+                <h2>Ingredients</h2>
+                <div id ="ingredients"></div>
+             </section>
+             <!-- how to make therecipes  -->
+            <section class="instructions-section">
+              <h2>Instructions</h2>
+             <div id="instructions"></div>
+            </section>
+          </main>
+          <script src ="../js/recipe-details.js"></script>
+    </body>
+</html>
