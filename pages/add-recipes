@@ -1,0 +1,170 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Add Recipe - Byte to Bite</title>
+
+    <!-- connects the CSS file -->
+    <link rel="stylesheet" href="../css/add-recipe.css">
+</head>
+
+<body>
+
+    <!-- top of the page  -->
+    <header>
+
+        <!-- back button takes user home -->
+       <a href="/pages/my-recipes.html" class="logo">
+    <img src="/images/byte-to-bite-logo.png">
+</a>
+
+        <!-- logo takes user home -->
+        <a href="/pages/my-recipes.html" class="logo">
+        </a>
+
+        <!-- profile takes user to account -->
+        <a href="/pages/account.html" class="profile">
+            <span>☃︎</span>
+        </a>
+
+
+    </header>
+
+    <!-- recipe form -->
+    <main>
+
+<form id="add-recipe-form" action="/add-recipe" method="post" enctype="multipart/form-data">            <!-- recipe title -->
+            <label for="recipe-title">Recipe Title</label>
+
+            <input
+                type="text"
+                id="recipe-title"
+                name="recipe-title"
+                placeholder="Ex: Chicken Alfredo"
+                required
+            >
+            <label for="recipe-image">Recipe Photo</label>
+<input type="file" id="recipe-image" name="recipe-image" accept="image/*">
+            <!-- meal type -->
+            <label>Meal Type</label>
+            <div id="meal-type-options"> </div>
+        
+
+            <!-- cuisine  -->
+            <label>Cuisine</label>
+                <div id="cuisine-options"></div>
+
+            <!-- ingredients list -->
+            <h2>Ingredients</h2>
+
+            <div id="ingredient-container">
+
+                <!-- first ingredient row -->
+                <div class="ingredient-row">
+                
+                <!-- amount-->
+                 <input 
+                    type ="text"
+                    name="amount[]"
+                    placeholder ="#"
+                    >
+                    <!-- measurement dropdown-->
+                    <select class="measurement-select" name="measurement[]">
+                        <option value ="">Measurement</option>
+                        <option value ="cup">Cup</option>
+                        <option value ="tablespoon">Tablespoon</option>
+                        <option value ="teaspoon">Teaspoon</option>
+                        <option value ="ounce">Ounce</option>
+                        <option value ="pound">Pound</option>
+                        <option value ="gram">Gram</option>
+                        <option value ="liter">Liter</option>
+                        <option value ="pinch">Pinch</option>
+                        <option value ="other">Other</option>
+                    </select>
+                    <!-- custom measurment-->
+                    <input
+                        type="text"
+                        name="other-measurement[]"
+                        class="other-measurement"
+                        placeholder="Enter measurement"
+                        style="display: none;"
+>
+<!-- ingredient name -->
+                    <input
+                        type="text"
+                        name="ingredient-name[]"
+                        placeholder="Name of ingredient"
+                    >
+<!-- delete button-->
+                    <button type="button" class="delete-button">
+                        Delete
+                    </button>
+
+                </div>
+
+            </div>
+
+            <!-- add another ingredient -->
+            <button type="button" id="add-ingredient">
+                + Add Ingredient
+            </button>
+
+            <!-- estimate cooking time -->
+            <label for="estimate-time">Estimate Time</label>
+
+            <input
+                type="text"
+                id="estimate-time"
+                name="estimate-time"
+                placeholder="Ex: 30 minutes"
+                required
+            >
+
+            <!-- difficulty dropdown -->
+            <label for="difficulty">Difficulty</label>
+
+            <select id="difficulty" name="difficulty" required>
+                <option value="">Select difficulty</option>
+                <option value="Easy">Easy</option>
+                <option value="Medium">Medium</option>
+                <option value="Hard">Hard</option>
+            </select>
+
+            <!-- serving size -->
+            <label for="serving-size">Enter Serving Size</label>
+
+            <input
+                type="number"
+                id="serving-size"
+                name="serving-size"
+                placeholder="Ex: 6"
+                min="1"
+                required
+            >
+
+            <!-- recipe instructions -->
+            <label for="instructions">Instructions</label>
+
+            <textarea
+                id="instructions"
+                name="instructions"
+                required
+            ></textarea>
+
+            <!-- save recipe button -->
+            <button type="submit" id="save-recipe">
+                Save Recipe
+            </button>
+
+        </form>
+
+    </main>
+
+    <!-- connects the JavaScript file -->
+    <script src="../js/add-recipe.js"></script>
+
+</body>
+</html>
