@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content ="width=device-width , initial-scale=1.0">
+        <title>My Profile - Byte to Bite </title>
+        <link rel ="stylesheet" href ="../css/account.css">
+
+    </head>
+
+    <body>
+        <!-- Top of the page -->
+         <header>
+            <a href = "/pages/my-recipes.html" class ="back-button">←</a>
+
+            <a href ="/pages/my-recipes.html" class="logo">
+                <img src="/images/byte-to-bite-logo.png" alt="Byte to Bite Logo">
+            </a>
+
+         </header>
+
+         <!-- Profle information-->
+         <section class="profile-section">
+
+            <div class ="profile-icon">
+                <span>☃︎</span>
+            </div>
+
+            <div class ="profile-text">
+                <h2>Profile</h2>
+                <p id ="email">Loading...</p>
+            </div>
+          </section>
+          <!-- Profile buttons-->
+           <main class ="profile-menu">
+            <div class="menu-item">
+                <span class ="menu-icon">☕︎</span>
+                <a href="/pages/my-recipes.html">Your Recipes</a>
+            </div>
+            <div class ="menu-item">
+                <span class="menu-icon">?</span>
+                <button type="button" disabled>Help</button>
+            </div>
+            <div class ="menu-item">
+                <span class="menu-icon">♡</span>
+                <a href="/pages/favorites.html">Your Favorites</a>           
+             </div>
+              <div class="menu-item">
+         <span class="menu-icon">→</span>
+          <form action="/logout" method="POST">
+        <button type="submit">Logout</button>
+        </form>
+</div>
+            <div class = "menu-item">
+                <span class ="menu-icon">⛭</span>
+               <button type="button" disabled>Setting</button>
+            </div>
+           </main>
+           <script>
+    // logged-in user's email 
+    fetch('/api/account')
+        .then(response => response.json())
+        .then(user => {
+            document.getElementById('email').textContent = user.email;
+        })
+        .catch(error => {
+            document.getElementById('email').textContent = 'Could not load email.';
+        });
+</script>
+    </body>
+</html>
