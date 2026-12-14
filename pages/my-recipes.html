@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <link rel="stylesheet" href="../css/my-recipes.css">
+        <title> MY Recipes - Byte to Bite</title>
+        <meta charset = "UTF-8">
+        <meta name = "viewport" content ="width=device-width, initial-scale=1.0">
+
+    </head>
+<body>
+    <!-- top of the page-->
+     <header> 
+        <a href="/pages/my-recipes.html">
+            <div class="logo">
+            <img src="/images/byte-to-bite-logo.png" alt="Byte to Bite Logo">
+        </div>
+        </a>
+
+        <!-- rsearch bar-->
+         <input 
+         type = "text"
+         id="search"
+         placeholder ="Search recipes..."
+         >
+
+         <!--  profile-->
+          <a href ="/pages/account.html">
+            <div class="profile">
+                <span>☃︎</span>
+            </div>
+
+          </a>
+
+     </header>
+
+     <!--  filter chooese-->
+      <main>
+        <div class = "recipe-heading">
+            <h2>My Recipes </h2>
+
+            <button id ="filter-button" type ="button">
+                Filters
+            </button>
+        </div>
+   
+        <div id ="filter-panel" style="display: none;">
+
+            <h3> Meal Type</h3>
+            <div id ="meal-filter-options">
+                <!-- Meal types -->
+                 </div>
+
+                 <h3>Cuisine</h3>
+                 <div id ="cuisine-filter-options">
+                    <!-- Cuisines -->
+
+                 </div>
+                 <h3> Difficulty</h3>
+                 <label><input type="checkbox" name="difficulty-filter" value="Easy"> Easy</label>
+                 <label><input type="checkbox" name="difficulty-filter" value="Medium"> Medium</label>
+                 <label><input type="checkbox" name="difficulty-filter" value="Hard"> Hard</label>
+
+                 <h3> Sort by</h3>
+                 <select id ="sort-filter">
+                    <option value =""> Default</option>
+                    <option value ="az">Alphabetical(A-Z)</option>
+                    <option value ="za">Alphabetical(Z-A)</option>
+                    <option value ="newest"> Newest To Oldest</option>
+                    <option value ="oldest">Oldest to Newest</option>
+                 </select>
+                 <button type ="button" id="clear-filters"> Clear Filters</button>
+            </div>
+            <!-- recipes displayed -->
+             <div id="recipe-container"></div>
+
+      </main>
+      <!-- button buttons-->
+       <footer>
+        <a href = "/pages/my-recipes.html">Home</a>
+        <a href="/pages/favorites.html">Favorites</a>
+        <a href ="/pages/add-recipe.html">Add</a>
+
+       </footer>
+       <script src="../js/my-recipes.js"></script>
+</body>
+
+</html>
