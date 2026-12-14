@@ -1,0 +1,264 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Byte to Bite - Create Account</title>
+
+    <style>
+
+        body {
+            margin: 0;
+            background-color: #CAF0F8;
+            font-family: Arial, sans-serif;
+            color: #003049;
+        }
+
+        .page-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding-top: 20px;
+        }
+
+        /* Byte to Bite logo */
+        .logo {
+            display: flex;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+
+        .logo h1 {
+            font-size: 68px;
+            color: #1D6685;
+            margin: 0;
+            font-weight: bold;
+        }
+
+        .logo img {
+            width: 260px;
+            height: 200px;
+            object-fit: contain;
+        }
+
+        /* Create account title */
+        .create-title {
+            font-size: 62px;
+            font-weight: normal;
+            margin-top: 5px;
+            margin-bottom: 0;
+        }
+
+        /* Gray box */
+        .create-box {
+            background-color: #d9d9d9c0;
+            width: 870px;
+            padding: 45px 120px 20px 120px;
+            box-sizing: border-box;
+            border-radius: 45px;
+        }
+
+        /* Form labels */
+        label {
+            display: block;
+            font-size: 32px;
+            margin-left: 80px;
+            margin-bottom: 0px;
+            color: #003049;
+        }
+
+        input {
+            width: 100%;
+            height: 60px;
+            border: 3px solid #555;
+            border-radius: 40px;
+            background-color: transparent;
+            padding: 0 20px;
+            font-size: 20px;
+            box-sizing: border-box;
+        }
+
+        .form-group {
+            margin-bottom: 25px;
+        }
+
+        /* Password on and off button */
+        .password-container {
+            position: relative;
+        }
+
+        .password-container input {
+            padding-right: 60px;
+        }
+
+        .eye-button {
+            position: absolute;
+            right: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            background: none;
+            border: none;
+            cursor: pointer;
+            font-size: 25px;
+        }
+
+        /* Register button */
+        .register-button {
+            display: block;
+            width: 70%;
+            height: 75px;
+            margin: 25px auto 0 auto;
+            border-radius: 40px;
+            background-color: #e8f3f8;
+            font-size: 22px;
+            cursor: pointer;
+        }
+
+        .register-button:hover {
+            background-color: #caf0f8;
+        }
+
+        /* Link back to login */
+        .login-link {
+            text-align: center;
+            margin-top: 20px;
+            font-size: 32px;
+        }
+
+        .login-link a {
+            color: #003049;
+            text-decoration: none;
+        }
+
+        .login-link a:hover {
+            text-decoration: underline;
+        }
+
+        /* Adjust for smaller screens */
+        @media (max-width: 900px) {
+
+            .create-box {
+                width: 90%;
+                padding: 35px 40px;
+            }
+
+            .logo h1 {
+                font-size: 40px;
+            }
+
+            .logo img {
+                width: 110px;
+                height: 100px;
+            }
+
+            .create-title {
+                font-size: 42px;
+            }
+
+            label {
+                font-size: 23px;
+                margin-left: 20px;
+            }
+
+            .login-link {
+                font-size: 22px;
+            }
+        }
+
+    </style>
+</head>
+
+<body>
+
+    <div class="page-container">
+
+        <!-- Byte to Bite logo -->
+        <div class="logo">
+            <a href="#">
+                <img
+                    src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSccm1B288fzBp2bU__u9tTJGAPg7cRjIf5hw9b65GzPg&s=10"
+                    alt="Chef Hat Logo"
+                >
+            </a>
+
+            <h1>Byte To bite</h1>
+        </div>
+
+        <h2 class="create-title">Create account</h2>
+
+        <!-- Create account form -->
+        <div class="create-box">
+
+            <form action="/register" method="post">
+
+                <div class="form-group">
+                    <label for="username">User name</label>
+                    <input
+                        id="username"
+                        type="text"
+                        name="username"
+                        required
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="email">email</label>
+                    <input
+                        id="email"
+                        type="email"
+                        name="email"
+                        required
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="createPassword">Password</label>
+
+                    <div class="password-container">
+                        <input
+                            id="createPassword"
+                      2f      type="password"
+                            name="password"
+                            required
+                        >
+
+                        <button
+                            type="button"
+                            class="eye-button"
+                            id="togglePassword"
+                            onclick="togglePasswordVisibility()"
+                        >👁️</button>
+                    </div>
+                </div>
+
+                <button type="submit" class="register-button">
+                    Create Account
+                </button>
+
+            </form>
+
+            <div class="login-link">
+                <a href="/login">already have an account</a>
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- Shows or hides the password -->
+    <script>
+        function togglePasswordVisibility() {
+            const passwordInput = document.getElementById('createPassword');
+            const icon = document.getElementById('togglePassword');
+
+            if (passwordInput.type === 'password') {
+                passwordInput.type = 'text';
+                icon.textContent = '🙈';
+            } else {
+                passwordInput.type = 'password';
+                icon.textContent = '👁️';
+            }
+        }
+    </script>
+
+</body>
+</html>
