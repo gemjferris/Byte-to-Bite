@@ -1,0 +1,349 @@
+/* styles the page */
+body{
+    margin: 0;
+    background-color: #e8f3f9;
+    font-family: Arial, sans-serif;
+    color:#000000;
+
+}
+
+/*sytyle the top navigation */
+header{
+    display: flex;
+    align-items:center;
+    justify-content: space-between;
+    position: relative;
+    padding:20px 45px;
+    background-color: white;
+    box-shadow: 0 3px 8px rgba(0, 48, 73, 0.10);
+
+}
+/*styles the back button */
+.back-button{
+    color:#003049;
+    font-size: 100px;
+    font-weight: bold;
+    text-decoration: none;
+    line-height:1;
+}
+/*styles the logo */
+.logo {
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    text-decoration: none;
+}
+
+.logo img {
+    width: 300px;
+    height: auto;
+    object-fit: contain;
+}
+
+.logo h1 {
+    font-size: 40px;
+    margin: 0;
+    font-weight: bold;
+}
+header h1 {
+    font-size: 38px;
+    color: #003b53;
+}
+.saved-link {
+    background: none;
+    border: none;
+    color: #003049;
+    font-size: 32px;
+    cursor: pointer;
+}
+
+.saved-link.is-saved {
+    color: #003049;
+}
+/* styles the profile icon */
+.profile {
+    width: 80px;
+    height: 80px;
+    border: 2px solid #1D6685;
+    background-color: #1D6685;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+    box-sizing: border-box;
+}
+
+.profile span {
+    font-size: 48px;
+    color: #FFFFFF;
+    text-align: center;
+}
+/* creates the head of the profile icon */
+.profile::before{
+    content:"";
+    position: absolute;
+    top:22px;
+    width:36;
+    height:36px;
+    background-color: #FFFFFF;
+    border-radius:50%;
+}
+/* creates the body of the profile icon */
+.profile::after{
+    content: "";
+    position: abolute;
+    bottom:10px;
+    height:35px;
+    background-color: #FFFFFF;
+    border-radius:40px 40px 25px 25px;
+}
+
+/* styles the recipe form */
+main{
+    width:84%;
+    margin: 25px auto 50px auto;
+}
+/* styles the labels */
+label{
+    display:block;
+    font-size: 42px;
+    font-weight: bold;
+    margin-top: 20px;
+    margin-bottom: 2px;
+}
+
+/* styles the input fields and dropdown */
+input, 
+select{
+    width:100%;
+    height: 72 px;
+    box-sizing: border-box;
+    background-color: #FFFFFF;
+    border: 3 px solid #D9D9d9;
+    border-radius:12px;
+    padding:10px;
+    font-size:26px;
+    color:#000000;
+    margin-bottom:15px;
+
+}
+
+/*style the place holder text */
+input::placeholder{
+    color: #D9D9d9;
+}
+
+/*styles the dropdown placeholder */
+select:invalid{
+    color:#D9D9d9
+}
+/* styles each ingrdient row */
+.ingredient-row {
+    display: flex;
+    align-items: center;
+    gap: 3px;
+    margin-bottom: 15px;
+    margin-bottom: 15px;
+}
+
+/*styles the ingredient input fields */
+.ingredient-row input,
+.ingredient-row select {
+    height: 65px;
+    margin-bottom: border-box;
+    margin-bottom:0;
+    text-align: center;
+    font-size: 23px;
+     border: 3px solid #D9D9D9;
+    border-radius: 12px;
+}
+/*styles the amount field */
+.ingredient-row input[name="amount[]"]{
+    width:18%;
+}
+/* style the measurement field */
+.ingredient-row input.measurement-select{
+    width: 18%;
+}
+/* other measurement field */
+.ingredient-row .other-measurement {
+    width: 18%;
+}
+/* styles the ingredient name field */
+.ingredient-rowinput[name="ingredient-name[]"]{
+    width: 35%;
+}
+/*styles the delete button */
+.delete-button{
+    width:18%;
+    height: 65px;
+    border:3px solid #d9d9d9;
+    border-radius:12px;
+    background-color: #c8d2db;
+    font-size:22px;
+    cursor: pointer;
+}
+/* styles the add ingredient button */
+#add-ingredient {
+    background-color: #D9D9D9;
+    border: none;
+    border-radius: 12px;
+    padding: 18px;
+    font-size: 22px;
+    cursor: pointer;
+    margin-bottom: 25px;
+}
+/* styles the instructions box */
+textarea {
+    width: 100%;
+    height: 230px;
+    box-sizing: border-box;
+    background-color: #FFFFFF;
+    border: 3px solid #D9D9D9;
+    padding: 15px;
+    font-size: 22px;
+    resize: vertical;
+    margin-bottom: 25px;
+}
+/* styles the save recipe button */
+#save-recipe {
+    display: block;
+    background-color: #003049;
+    color: #FFFFFF;
+    border: none;
+    border-radius: 12px;
+    padding: 18px 35px;
+    font-size: 24px;
+    cursor: pointer;
+    margin: 20px auto;
+}
+/* styles the meal type and cuisine checkboxes */
+#meal-type-options,
+#cuisine-options {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px 20px;
+    margin-top: 10px;
+}
+
+#meal-type-options label,
+#cuisine-options label {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 16px;
+    font-weight: normal;
+    width: auto;
+}
+
+#meal-type-options input,
+#cuisine-options input {
+    width: 16px;
+    height: 16px;
+    margin: 0;
+}
+
+/* adjusts the page for smaller screens */
+@media (max-width: 700px) {
+
+    header {
+        padding: 15px;
+        height: 75px;
+    }
+
+    .back-button {
+        font-size: 55px;
+    }
+
+    .logo {
+        left: 50%;
+    transform: translateX(-50%);
+    margin: 0;
+    }
+
+    .logo h1 {
+        font-size: 23px;
+    }
+
+    .profile {
+        width: 60px;
+        height: 60px;
+    }
+
+    .profile::before {
+         content: "";
+          position: absolute;
+    top: 22px;
+    width: 36px;
+    height: 36px;
+    background-color: #FFFFFF;
+    border-radius: 50%;
+    }
+
+    .profile::after {
+        width: 38px;
+        height: 22px;
+        bottom: 6px;
+    }
+
+    main {
+        width: 88%;
+        margin-top: 15px;
+    }
+
+    label,
+    h2 {
+        font-size: 28px;
+    }
+
+    input,
+    select {
+        height: 55px;
+        font-size: 18px;
+    }
+
+    .ingredient-row {
+        flex-wrap: wrap;
+        gap: 10px;
+    }
+
+    .ingredient-row input:nth-child(1),
+    .ingredient-row input:nth-child(2) {
+        width: 45%;
+    }
+
+    .ingredient-row input:nth-child(3) {
+        width: 65%;
+    }
+
+    .delete-button {
+        width: 30%;
+        font-size: 16px;
+    }
+    /* centers the emoji inside the profile circle */
+.profile {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+    font-size: 40px;
+}
+/* centers the emoji inside the profile circle */
+.profile {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+    font-size: 40px;
+}
+
+.profile span {
+    color: white;
+    font-size:100px;
+    line-height: 1;
+}
+}
